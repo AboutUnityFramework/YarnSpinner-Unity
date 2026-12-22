@@ -1,5 +1,36 @@
 # Yarn Spinner for Unity
 
+## Legacy Dialogue · 3.4.0 (Fork) · zhaoguohao
+
+This version identifies the Legacy Dialogue migration on `migration/yarn-3.3.2-zhaoguohao`.
+The Unity package still reports **3.3.2**. The migration builds on
+[upstream d3a85a0a](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/commit/d3a85a0a5497416bc1330b950523fe088336d8ee),
+a commit after [v3.3.2](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/releases/tag/v3.3.2).
+The separate `main` branch retains package version 2.1.0.
+
+### Using the sample
+
+1. In Unity 2022.3 or later, install the package from this migration branch using the Git URL below.
+2. Make sure TextMesh Pro is available. In Package Manager, open Yarn Spinner and import **Legacy Dialogue** from Samples.
+3. Start with [Legacy Dialogue System](Samples~/LegacyDialogue/Legacy%20Dialogue%20System.prefab). Keep the Options Presenter assigned to handle choices. The callback adapter lets legacy views observe lines and options without selecting a response.
+
+```text
+https://github.com/zhaoguohao/YarnSpinner-Unity.git#migration/yarn-3.3.2-zhaoguohao
+```
+
+This variant keeps the extra command and parameter injection cases in
+[DialogueRunnerMockUI](Tests~/LegacyDialogue/DialogueRunnerMockUI.cs).
+Those cases are test fixtures. The sample does not include the AboutUnity camera presenter.
+
+Both variants use the same package ID. Choose one per project and keep its prefab and
+`.meta` files together. Switching variants can break existing references because the
+prefab and callback adapter have different Unity GUIDs.
+
+[Review the migration changes](https://github.com/zhaoguohao/YarnSpinner-Unity/compare/d3a85a0a5497416bc1330b950523fe088336d8ee...fb5d102693b15d15f3826424fe521f877fa1f36e).
+This version entry documents the existing migration. The runtime, sample assets and package manifest are unchanged by this documentation update.
+
+## Upstream overview
+
 <img src="https://downloads.yarnspinner.dev/get/YarnSpinnerLogo.png" alt="Yarn Spinner logo" width="100px;" align="right">
 
 > [!TIP]
