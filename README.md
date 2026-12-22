@@ -1,5 +1,36 @@
 # Yarn Spinner for Unity
 
+## Legacy Dialogue · 3.4.0 (Fork) · AboutUnity
+
+This version identifies the Legacy Dialogue migration on `migration/yarn-3.3.2-AboutUnity`.
+The Unity package still reports **3.3.2**. The migration builds on
+[upstream efdbd722](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/commit/efdbd722ebb6d2cb426b667d1e10cb9a1086ea7f),
+a commit after [v3.3.2](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/releases/tag/v3.3.2).
+The separate `main` branch retains package version 2.4.2.
+
+### Using the sample
+
+1. In Unity 2022.3 or later, install the package from this migration branch using the Git URL below.
+2. Make sure TextMesh Pro is available. In Package Manager, open Yarn Spinner and import **Legacy Dialogue** from Samples.
+3. Start with [Legacy Dialogue System](Samples~/LegacyDialogue/Legacy%20Dialogue%20System.prefab). Keep the Options Presenter assigned to handle choices. The callback adapter lets legacy views observe lines and options without selecting a response.
+
+```text
+https://github.com/AboutUnity/YarnSpinner-Unity.git#migration/yarn-3.3.2-AboutUnity
+```
+
+This sample includes [ShotReverseShotCamerDialogueView](Samples~/LegacyDialogue/ShotReverseShotCamerDialogueView.cs).
+Map each speaking character to a camera and configure the player name for options.
+The camera presenter is specific to this variant.
+
+Both variants use the same package ID. Choose one per project and keep its prefab and
+`.meta` files together. Switching variants can break existing references because the
+prefab and callback adapter have different Unity GUIDs.
+
+[Review the migration changes](https://github.com/AboutUnity/YarnSpinner-Unity/compare/efdbd722ebb6d2cb426b667d1e10cb9a1086ea7f...7a840eabcd11e384594da341810eedfb662ed132).
+This version entry documents the existing migration. The runtime, sample assets and package manifest are unchanged by this documentation update.
+
+## Upstream overview
+
 <img src="https://downloads.yarnspinner.dev/get/YarnSpinnerLogo.png" alt="Yarn Spinner logo" width="100px;" align="right">
 
 > [!TIP]
