@@ -2,6 +2,8 @@
 
 ## Legacy Dialogue · 3.4.0 (Fork) · AboutUnity
 
+Primary branch of the [unified fork](https://github.com/AboutUnityFramework/YarnSpinner-Unity). The fork version applies to the sample migration.
+
 This version identifies the Legacy Dialogue migration on `migration/yarn-3.3.2-AboutUnity`.
 The Unity package still reports **3.3.2**. The migration builds on
 [upstream efdbd722](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/commit/efdbd722ebb6d2cb426b667d1e10cb9a1086ea7f),
@@ -15,7 +17,7 @@ The separate `main` branch retains package version 2.4.2.
 3. Start with [Legacy Dialogue System](Samples~/LegacyDialogue/Legacy%20Dialogue%20System.prefab). Keep the Options Presenter assigned to handle choices. The callback adapter lets legacy views observe lines and options without selecting a response.
 
 ```text
-https://github.com/AboutUnity/YarnSpinner-Unity.git#migration/yarn-3.3.2-AboutUnity
+https://github.com/AboutUnityFramework/YarnSpinner-Unity.git#migration/yarn-3.3.2-AboutUnity
 ```
 
 This sample includes [ShotReverseShotCamerDialogueView](Samples~/LegacyDialogue/ShotReverseShotCamerDialogueView.cs).
@@ -26,7 +28,7 @@ Both variants use the same package ID. Choose one per project and keep its prefa
 `.meta` files together. Switching variants can break existing references because the
 prefab and callback adapter have different Unity GUIDs.
 
-[Review the migration changes](https://github.com/AboutUnity/YarnSpinner-Unity/compare/efdbd722ebb6d2cb426b667d1e10cb9a1086ea7f...7a840eabcd11e384594da341810eedfb662ed132).
+[Review the migration changes](https://github.com/AboutUnityFramework/YarnSpinner-Unity/compare/efdbd722ebb6d2cb426b667d1e10cb9a1086ea7f...7a840eabcd11e384594da341810eedfb662ed132).
 This version entry documents the existing migration. The runtime, sample assets and package manifest are unchanged by this documentation update.
 
 ## Upstream overview
