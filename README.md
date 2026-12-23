@@ -2,6 +2,26 @@
 
 # Yarn Spinner for Unity
 
+## Legacy Dialogue · 3.4.0 (Fork)
+
+This fork is maintained at [AboutUnityFramework/YarnSpinner-Unity](https://github.com/AboutUnityFramework/YarnSpinner-Unity).
+The default branch contains the older **2.4.2** package. For Legacy Dialogue, install one of the following **3.3.2** package branches in Unity 2022.3 or later.
+
+| Branch | Use |
+| --- | --- |
+| [migration/yarn-3.3.2-AboutUnity](https://github.com/AboutUnityFramework/YarnSpinner-Unity/tree/migration/yarn-3.3.2-AboutUnity) | Primary branch, including the shot/reverse-shot camera example |
+| [migration/yarn-3.3.2-zhaoguohao](https://github.com/AboutUnityFramework/YarnSpinner-Unity/tree/migration/yarn-3.3.2-zhaoguohao) | Compatibility branch with command and parameter injection tests |
+
+In Unity Package Manager, add the Git URL for your branch. For the primary branch use
+`https://github.com/AboutUnityFramework/YarnSpinner-Unity.git#migration/yarn-3.3.2-AboutUnity`.
+For the compatibility branch use
+`https://github.com/AboutUnityFramework/YarnSpinner-Unity.git#migration/yarn-3.3.2-zhaoguohao`.
+
+Both variants use the same package ID. Keep the matching prefab, scripts and Unity metadata together. Switching branches can break serialized references.
+The former personal default branch (2.1.0) is preserved at [archive/zhaoguohao/main](https://github.com/AboutUnityFramework/YarnSpinner-Unity/tree/archive/zhaoguohao/main). The other legacy branches and tags are retained for history.
+
+## Upstream overview
+
 [![openupm](https://img.shields.io/npm/v/dev.yarnspinner.unity?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/dev.yarnspinner.unity/)
 
 [Yarn Spinner](https://yarnspinner.dev) is the friendly tool for writing dialogue in games. It's easy for writers to use, and has powerful features for programmers.
