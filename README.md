@@ -1,11 +1,11 @@
-<img src="https://yarnspinner.dev/img/YarnSpinnerLogo.png" alt="Yarn Spinner logo" width="150px;" align="right">
-
 # Yarn Spinner for Unity
 
 ## Legacy Dialogue · 3.4.0 (Fork)
 
 This fork is maintained at [AboutUnityFramework/YarnSpinner-Unity](https://github.com/AboutUnityFramework/YarnSpinner-Unity).
-The default branch contains the older **2.4.2** package. For Legacy Dialogue, install one of the following **3.3.2** package branches in Unity 2022.3 or later.
+The default branch now tracks [upstream 6224e60a](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/commit/6224e60a1f4e75a8dc971d0808713f3a08c64320) with package **3.3.2** and requires Unity **2022.3** or later. Projects on Unity 2021.3 can pin the [previous 2.4.2 package](https://github.com/AboutUnityFramework/YarnSpinner-Unity/tree/e79e297ec95232c07d7c0c67a96dd2febacd062c).
+
+**3.4.0 (Fork)** identifies the Legacy Dialogue migration only. To use that sample, install one of the two branches below. Both report **3.3.2** in Package Manager.
 
 | Branch | Use |
 | --- | --- |
@@ -21,6 +21,11 @@ Both variants use the same package ID. Keep the matching prefab, scripts and Uni
 The former personal default branch (2.1.0) is preserved at [archive/zhaoguohao/main](https://github.com/AboutUnityFramework/YarnSpinner-Unity/tree/archive/zhaoguohao/main). The other legacy branches and tags are retained for history.
 
 ## Upstream overview
+
+<img src="https://downloads.yarnspinner.dev/get/YarnSpinnerLogo.png" alt="Yarn Spinner logo" width="100px;" align="right">
+
+> [!TIP]
+> To get Yarn Spinner, and support the team behind it, buy a copy for Unity from [the Yarn Spinner Itch.io Store](https://yarnspinner.itch.io) or from [the Unity Asset Store](https://assetstore.unity.com/packages/tools/behavior-ai/yarn-spinner-for-unity-267061), or check out the [Yarn Spinner Documentation](https://docs.yarnspinner.dev) to install from Git.
 
 [![openupm](https://img.shields.io/npm/v/dev.yarnspinner.unity?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/dev.yarnspinner.unity/)
 
@@ -54,9 +59,10 @@ This project has been assisted by the Australian Government through the [Austral
 
 ## Help Us Make Yarn Spinner!
 
-Yarn Spinner needs your help to be as awesome as it can be! You don't have to be a coder to help out.
+Yarn Spinner needs your help to be as awesome as it can be. You don't have to be a coder to help out - help might mean promotion, ideas, great explanations for our documentation, anything!
 
-* Yarn Spinner's development is powered by our wonderful Patreon supporters and Itch.io. [Become a patron](https://patreon.com/secretlab), or [buy Yarn Spinner on Itch.io](https://yarnspinner.itch.io), and help us make Yarn Spinner be amazing.
-* Our [issues page](https://github.com/YarnSpinnerTool/YarnSpinner-Unity/issues) contains a list of things we'd love your help in improving.
-* Follow [Yarn Spinner on Twitter](http://twitter.com/YarnSpinnerTool).
-* If you want to contribute to Yarn Spinner, [go read our contributor's guide!](CONTRIBUTING.md)
+* Yarn Spinner's development is powered by our wonderful Patreon supporters, and purchases on storefronts like Itch.io. If you can afford to do so, [becoming a patron](https://patreon.com/secretlab), or [buying Yarn Spinner on Itch.io](https://yarnspinner.itch.io) would really help us to continue making Yarn Spinner.
+* Our [issues repo](https://github.com/YarnSpinnerTool/IssuesDiscussion/issues) contains problems we're solving and features we're considering. Any issues you make will work to make Yarn Spinner better for everyone.
+* Follow [Yarn Spinner on Bluesky](https://bsky.app/profile/yarnspinner.dev), or [tell us about a game you're making with Yarn Spinner!](https://www.yarnspinner.dev/tell-us). 
+
+If you want to contribute to Yarn Spinner, [go read our contributor's guide!](CONTRIBUTING.md)
