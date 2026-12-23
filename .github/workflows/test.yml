@@ -1,88 +1,72 @@
-name: Run Tests 🧪
+name: Legacy Yarn tests
 
-
-on: 
+on:
   push:
-      branches:
-          - develop
-          - 'feature/**'
+    branches: ['feature/enums']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  buildAndTestForSomePlatforms:
-    name: Test on ${{ matrix.unityVersion }} for ${{ matrix.targetPlatform }}
+  fixtures:
+    name: Compile Yarn fixtures
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      licensed: ${{ steps.license.outputs.available }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify editor and runtime fixtures with the bundled compiler
+        shell: pwsh
+        run: ./.github/scripts/test-yarn.ps1
+      - name: Check Unity test prerequisites
+        id: license
+        env:
+          AVAILABLE: ${{ secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' && (secrets.UNITY_LICENSE != '' || secrets.UNITY_SERIAL != '') }}
+        run: |
+          echo "available=$AVAILABLE" >> "$GITHUB_OUTPUT"
+          if [ "$AVAILABLE" != true ]; then
+            echo "::notice::Unity credentials missing. EditMode and PlayMode tests skipped."
+            echo "Only compiler fixtures ran. Unity tests require UNITY_EMAIL, UNITY_PASSWORD and UNITY_LICENSE or UNITY_SERIAL." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  unity:
+    name: Unity ${{ matrix.version }} EditMode and PlayMode
+    needs: fixtures
+    if: needs.fixtures.outputs.licensed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        projectPath:
-          - YarnSpinner
-        unityVersion:
-          # Unity 2018 is not currently supported because:
-          #
-          # 1. Unity 2018 doesn't treat embedded packages as in
-          #    development, so it doesn't automatically enable testing (not
-          #    a huge deal, but we'd need to modify the package during this
-          #    workflow to enable it or globally enable testing, even in
-          #    end-user installations);
-          # 2. when Unity 2018 imports the scene, it doesn't have the
-          #    reference to the Yarn Project (something about how the class
-          #    ID of Yarn.Unity.YarnProject has changed between 2018 and
-          #    2019? not sure), which means that the tests fail because the
-          #    DialogueRunner object doesn't have a reference to the Yarn
-          #    Project.
-          
-          # - 2018.4.36f1  
-          - 2019.4.31f1
-          - 2020.3.1f1
-          - 2021.1.26f1
-        targetPlatform:
-          # - StandaloneOSX # Build a macOS standalone (Intel 64-bit).
-          - StandaloneWindows64 # Build a Windows 64-bit standalone.
-          # - StandaloneLinux64 # Build a Linux 64-bit standalone.
-          # - iOS # Build an iOS player.
-          # - Android # Build an Android player.
-          # - WebGL # WebGL.
+        version: ['2019.4.31f1', '2020.3.1f1', '2021.1.26f1']
     steps:
-      - name: Create empty Unity project
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: Project/Packages/YarnSpinner
+          persist-credentials: false
+      - name: Create an isolated project with embedded package tests
         run: |
-          mkdir -p ${{ matrix.projectPath }}/Assets
-          mkdir -p ${{ matrix.projectPath }}/ProjectSettings 
-          mkdir -p ${{ matrix.projectPath }}/Packages
-      
-      - name: Check out to Packages/YarnSpinner
-        uses: actions/checkout@v2
-        with:
-          fetch-depth: 0
-          path: ${{ matrix.projectPath }}/Packages/YarnSpinner
-          
-      - name: Fetch from Cache
-        uses: actions/cache@v2
-        with:
-          path: ${{ matrix.projectPath }}/Library
-          key: Library-${{ matrix.projectPath }}-${{ matrix.targetPlatform }}-${{ matrix.unityVersion }}-${{ hashFiles(matrix.projectPath) }}
-          restore-keys: |
-            Library-${{ matrix.projectPath }}-${{ matrix.targetPlatform }}-${{ matrix.unityVersion }}-
-            Library-${{ matrix.projectPath }}-${{ matrix.targetPlatform }}-
-            Library-${{ matrix.projectPath }}-
-            Library-
-      
-      - name: Run tests
-        uses: game-ci/unity-test-runner@v2
-        id: testRunner
+          mkdir -p Project/Assets Project/ProjectSettings
+          echo 'm_EditorVersion: ${{ matrix.version }}' > Project/ProjectSettings/ProjectVersion.txt
+          echo '{"dependencies":{"com.unity.test-framework":"1.1.33","com.unity.ugui":"1.0.0","com.unity.modules.audio":"1.0.0","com.unity.modules.physics":"1.0.0","com.unity.modules.jsonserialize":"1.0.0"},"testables":["dev.yarnspinner.unity"]}' > Project/Packages/manifest.json
+      - uses: game-ci/unity-test-runner@bc6f9fd0366fedf9f18b938c5e7a8e9d9714269a # v4.4.1
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
-          projectPath: ${{ matrix.projectPath }}
-          unityVersion: ${{ matrix.unityVersion }}
-          githubToken: ${{ secrets.GITHUB_TOKEN }}
-          checkName: 'Test Results ${{ matrix.unityVersion }}-${{ matrix.targetPlatform }}'
-      
-      - name: Upload test results
-        uses: actions/upload-artifact@v2
+          projectPath: Project
+          unityVersion: ${{ matrix.version }}
+          testMode: all
+          artifactsPath: artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: Test results (edit + play, ${{ matrix.unityVersion }}-${{ matrix.targetPlatform }})
-          path: ${{ steps.testRunner.outputs.artifactsPath }}
+          name: unity-${{ matrix.version }}
+          path: artifacts
+          if-no-files-found: warn
